@@ -2,14 +2,15 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import { getNormalizeFilePath } from "@wenyan-md/core/wrapper";
 
-export function buildMcpResponse(content: string) {
+export function buildMcpResponse(content: string, isError = false) {
     return {
         content: [
             {
-                type: "text",
+                type: "text" as const,
                 text: content,
             },
         ],
+        ...(isError ? { isError: true } : {}),
     };
 }
 
