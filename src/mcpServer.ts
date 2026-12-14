@@ -17,9 +17,7 @@ export function createServer(): Server {
         },
         {
             capabilities: {
-                resources: {},
                 tools: {},
-                prompts: {},
                 // logging: {},
             },
         },
@@ -88,9 +86,10 @@ export function createServer(): Server {
             }
 
             throw new Error("Unknown tool");
-        } catch (error: any) {
-            console.error(`[MCP Tool Error] (${request.params.name}):`, error.message);
-            return buildMcpResponse(`执行工具失败: ${error.message}`);
+        } catch (error: unknown) {
+            const message = error instanceof Error ? error.message : String(error);
+            console.error(`[MCP Tool Error] (${request.params.name}):`, message);
+            return buildMcpResponse(`执行工具失败: ${message}`, true);
         }
     });
 
